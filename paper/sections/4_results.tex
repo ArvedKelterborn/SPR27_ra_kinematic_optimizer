@@ -1,0 +1,31 @@
+\section{Results}
+\label{sec:results}
+
+Starting from the SPR27 layout, the optimizer reduced the cost from 173 to 14.2 within 25 Adams runs. No bound is active. Without being constrained to do so, it moves the front and rear point of each wishbone by the same height: the lower points by \mbox{$-$5.5\,mm}, the upper points by \mbox{+9.3\,mm} and the tie rod point by \mbox{+7.7\,mm}, while longitudinal shifts stay below \mbox{0.5\,mm} (Table~\ref{tab:hardpoints}). For manufacturing this means that the inserts in the wall only change in height.
+
+\begin{table}[t]
+\centering
+\caption{Characteristic values of the rear axle variants (toe change over $\pm$25\,mm)}
+\label{tab:results}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & Current & SPR27 & Optim. & Target \\
+\midrule
+RC height (mm) & 77.6 & 113.5 & 77.6 & 77.6 \\
+RC slope (mm/mm) & $-$1.51 & $-$1.39 & $-$1.35 & $-$0.56 \\
+Camber grad. (°/mm) & $-$0.042 & $-$0.051 & $-$0.038 & $-$0.047 \\
+Toe change (°) & 0.02 & 0.46 & 0.02 & 0 \\
+Roll steer (°/°) & $-$0.003 & 0.104 & 0.003 & 0 \\
+Anti-squat (\%) & $-$7.3 & $-$4.7 & $-$7.4 & $-$7.3 \\
+Anti-lift (\%) & 11.8 & 10.7 & 11.7 & 11.8 \\
+Caster change (°/mm) & $-$0.015 & -- & $-$0.015 & -- \\
+Motion ratio & 0.893 & 0.883 & 0.868 & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:results} and Fig.~\ref{fig:rear} compare the variants. The optimized layout reproduces the current axle on the new wall: roll centre height, bump steer, anti values and even the caster change, which is not part of the cost, match. The roll centre migration improves slightly from $-1.51$ to $-1.35$. In return the camber gradient drops to \mbox{$-$0.038\,°/mm}, i.e.\ \mbox{41\,\%} roll compensation instead of \mbox{45\,\%}.
+
+The roll centre term accounts for almost the entire remaining cost (\mbox{3.7\,$\sigma$} RMS); all other curves stay below \mbox{0.4\,$\sigma$}. A flatter migration needs different wishbone lengths, which the wall plane fixes. The motion ratio drops by \mbox{2.8\,\%} compared to the current axle, mostly already caused by the shorter wishbones of SPR27. At equal spring rate the wheel rate is therefore about \mbox{5.5\,\%} lower.

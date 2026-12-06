@@ -1,10 +1,10 @@
 \documentclass[conference,a4paper]{IEEEtran}
 
-% Sprache
-\usepackage[ngerman]{babel}
+% Language
+\usepackage[english]{babel}
 \usepackage{csquotes}
 
-% Schrift (LuaLaTeX), Times-Optik wie im IEEE-Format
+% Fonts (LuaLaTeX), Times look as in the IEEE format
 \usepackage{amsmath}
 \usepackage{amssymb}
 \usepackage{fontspec}
@@ -12,12 +12,12 @@
 \usepackage{unicode-math}
 \setmathfont{TeX Gyre Termes Math}
 
-% Grafiken und Tabellen
+% Graphics and tables
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{float}
 
-% Literatur
+% Bibliography
 \usepackage[
   backend=biber,
   style=ieee,
@@ -28,28 +28,28 @@
 
 \usepackage[hidelinks]{hyperref}
 \hypersetup{
-  pdftitle  = {Kinematische Neuauslegung der inneren Hinterachs-Anlenkpunkte für das SPR27-Monocoque},
+  pdftitle  = {Kinematic Redesign of the Inner Rear Suspension Pickup Points for the SPR27 Monocoque},
   pdfauthor = {Arved Leander Kelterborn}
 }
 
 \begin{document}
 
-\title{Kinematische Neuauslegung der inneren Hinterachs-Anlenkpunkte für das SPR27-Monocoque}
+\title{Kinematic Redesign of the Inner Rear Suspension Pickup Points for the SPR27 Monocoque}
 
 \author{\IEEEauthorblockN{Arved Leander Kelterborn}
-\IEEEauthorblockA{Fahrwerk, Stand \today}}
+\IEEEauthorblockA{Suspension, \today}}
 
 \maketitle
 
 \begin{abstract}
-Das schmalere Monocoque des SPR27 erzwingt, dass die inneren Anlenkpunkte der hinteren Querlenker und der Spurstange um rund \mbox{70--80\,mm} nach innen wandern. Ein erster Entwurf mit Punkten auf der neuen Seitenwand verschlechtert Bump Steer, Wankzentrumshöhe und Sturzverlauf deutlich gegenüber der verbauten Achse. Diese Arbeit beschreibt ein Verfahren, das die Punkte in Adams Car über einen gedämpften Gauß-Newton-Optimierer in Python auf der Seitenwand verschiebt, bis Sturz, Spur und Wankzentrumshöhe über dem Radhub vorgegebenen Zielkurven möglichst nahe kommen. Die Zielkurven leiten sich aus der Literatur, aus der bisherigen Hinterachse und aus der unveränderten Vorderachse ab.
+The narrower SPR27 monocoque forces the inner pickup points of the rear wishbones and tie rod to move inboard by \mbox{70--80\,mm}. A first layout with the points on the new side wall degrades bump steer, roll centre height and camber gain compared to the current axle. The points are therefore moved within the side-wall plane by a damped Gauss--Newton optimizer that drives Adams Car from Python, adopted from the author's tyre-parameter optimizer. Five target curves over wheel travel define the cost: toe, camber, roll centre height, anti-squat and anti-lift. The optimized layout restores the roll centre height, bump steer and anti values of the current axle, slightly reduces roll centre migration and costs about \mbox{10\,\%} of camber gain and \mbox{3\,\%} of motion ratio. Matching the roll centre migration of the front axle is not possible within the wall plane.
 \end{abstract}
 
-\input{sections/1_Einleitung}
-\input{sections/2_Modell_und_Methodik}
-\input{sections/3_Zielkurven}
-\input{sections/4_Ergebnisse}
-\input{sections/5_Fazit_und_Ausblick}
+\input{sections/1_introduction}
+\input{sections/2_model_and_method}
+\input{sections/3_target_curves}
+\input{sections/4_results}
+\input{sections/5_conclusion}
 
 \printbibliography
 
