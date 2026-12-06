@@ -8,7 +8,7 @@ The rear axle is a double-wishbone suspension in Adams Car 2025.1 on the suspens
 \subsection{Investigated pickup points}
 \label{sec:points}
 
-Only the five inner points \texttt{lca\_front}, \texttt{lca\_rear}, \texttt{uca\_front}, \texttt{uca\_rear} and \texttt{tierod\_inner} are varied, because only they sit on the monocoque. The outer points belong to the upright, which is carried over together with wheel, bearings and drive shaft. The small corrections of the SPR27 layout to \texttt{lca\_outer} and \texttt{uca\_outer} (below \mbox{1.1\,mm}) are kept. Rocker, pushrod and damper are unchanged.
+Only the five inner points \texttt{lca\_front}, \texttt{lca\_rear}, \texttt{uca\_front}, \texttt{uca\_rear} and \texttt{tierod\_inner} are varied, because only they sit on the monocoque and because this keeps the changes to the wishbones minimal. The outer points belong to the upright, which is carried over together with wheel, bearings and drive shaft. The small corrections of the SPR27 layout to \texttt{lca\_outer} and \texttt{uca\_outer} (below \mbox{1.1\,mm}) are kept. Rocker, pushrod and damper are unchanged.
 
 The five inner SPR27 points lie within \mbox{$\pm$0.12\,mm} on one plane, the side wall of the new monocoque, inclined by \mbox{3.8°}:
 
@@ -17,7 +17,7 @@ y = -164.76 + 0.00061\,x - 0.0669\,z \quad \text{in mm.}
 \label{eq:wall}
 \end{equation}
 
-Each point may move within this plane in longitudinal direction $u$ (close to $x$) and height $v$ (close to $z$), giving ten degrees of freedom bounded to \mbox{$\pm$40\,mm} in $u$ and \mbox{$\pm$30\,mm} in $v$. Moving a point out of the wall would require brackets and is left as an extension. Table~\ref{tab:hardpoints} lists all variants.
+Each point may move within this plane in longitudinal direction $u$ (close to $x$) and height $v$ (close to $z$), giving ten degrees of freedom bounded to \mbox{$\pm$40\,mm} in $u$ and \mbox{$\pm$30\,mm} in $v$. Moving a point out of the wall would require brackets and larger changes to the wishbones and is left as an extension. Table~\ref{tab:hardpoints} lists all variants.
 
 \begin{table*}[t]
 \centering
@@ -72,14 +72,14 @@ Point & $x$ & $y$ & $z$ & $x$ & $y$ & $z$ & $x$ & $y$ & $z$ \\
 
 \textbf{Front axle} (Fig.~\ref{fig:front}): camber starts at \mbox{$-$1.0°} with a mean gradient of \mbox{$-$0.025\,°/mm}. Toe is a parabola with its vertex near \mbox{+3\,mm}; both wheels toe in at either end of the travel, which cancels in roll. The roll centre lies at \mbox{56.5\,mm} and falls linearly with \mbox{$-$0.56\,mm/mm}.
 
-\textbf{SPR26 rear axle} (Fig.~\ref{fig:rear}): camber gradient \mbox{$-$0.042\,°/mm} (\mbox{45\,\%} roll compensation), toe change below \mbox{0.02°} over the travel, roll centre at \mbox{77.6\,mm}, i.e. \mbox{21\,mm} above the front, falling with \mbox{$-$1.51\,mm/mm}.
+\textbf{SPR26 rear axle} (Fig.~\ref{fig:rear}): camber gradient \mbox{$-$0.042\,°/mm} (\mbox{45\,\%} roll compensation), toe change below \mbox{0.03°} over the travel, roll centre at \mbox{77.6\,mm}, i.e. \mbox{21\,mm} above the front, falling with \mbox{$-$1.51\,mm/mm}.
 
-\textbf{Proposed SPR27 layout}: camber gradient \mbox{$-$0.051\,°/mm}, bump steer of \mbox{$-$0.0096\,°/mm} (almost \mbox{0.5°} over the travel, toe-out in bump) and hence an oversteering roll steer of \mbox{0.10\,°/°}. The roll centre rises by \mbox{36\,mm} to \mbox{113.5\,mm}, so the rear axle transfers about \mbox{46\,\%} more load geometrically, which promotes oversteer on turn-in and jacking.
+\textbf{Proposed SPR27 layout}: camber gradient \mbox{$-$0.051\,°/mm}, bump steer of \mbox{$-$0.0096\,°/mm} (almost \mbox{0.6°} over the travel, toe-out in bump) and hence an oversteering roll steer of \mbox{0.10\,°/°}. The roll centre rises by \mbox{36\,mm} to \mbox{113.5\,mm}, so the rear axle transfers about \mbox{46\,\%} more load geometrically, which promotes oversteer on turn-in and jacking.
 
 \subsection{Improvement potential}
 \label{sec:potential}
 
-Compared to SPR27, bump steer, roll centre height and camber gain have to be recovered. Bump steer is governed mainly by the height of \texttt{tierod\_inner} relative to the wishbones, the roll centre height by the front-view inclination of the wishbones, i.e.\ by the heights of the inner wishbone points. The current axle itself can be improved as well: its roll centre migrates almost three times as fast as the front one. At \mbox{25\,mm} of common bump, e.g.\ under downforce or braking, it already lies below the front roll centre (\mbox{39.9\,mm} versus \mbox{42.5\,mm}), so the roll axis tilts and the balance shifts towards understeer with ride height. The target curves in Section~\ref{sec:targets} encode exactly these points.
+Compared to SPR27, bump steer, roll centre height and camber gain have to be recovered. Bump steer is governed mainly by the height of \texttt{tierod\_inner} relative to the wishbones, the roll centre height by the front-view inclination of the wishbones, i.e.\ by the heights of the inner wishbone points. Both are therefore mainly a matter of point heights, which suits the goal of minimal changes to the wishbones. The current axle itself can be improved as well: its roll centre migrates almost three times as fast as the front one. At \mbox{25\,mm} of common bump, e.g.\ under downforce or braking, it already lies below the front roll centre (\mbox{39.9\,mm} versus \mbox{42.5\,mm}), so the roll axis tilts and the balance shifts towards understeer with ride height. The target curves in Section~\ref{sec:targets} encode exactly these points.
 
 \subsection{Optimizer}
 \label{sec:optimizer}

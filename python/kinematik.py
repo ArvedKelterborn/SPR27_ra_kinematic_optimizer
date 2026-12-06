@@ -104,7 +104,7 @@ def kennzahlen(K, Z):
     return c
 
 
-HUB_MAX = 25.0    # Bewertungsbereich der Zielkurven in mm, Mindestfederweg nach FS-Reglement
+HUB_MAX = 30.0    # Bewertungsbereich der Zielkurven in mm, gesamter simulierter Hub
 
 
 def zielkurven():
