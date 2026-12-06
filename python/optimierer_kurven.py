@@ -1,10 +1,12 @@
 import json
 import os
+import time
 import numpy as np
 
 # Skripte aus dem geklonten Repository, Ergebnisse ins Adams-Arbeitsverzeichnis (File > Select Directory)
 ORDNER = r'C:\1_Daten\Scuderia\SPR27_ra_kinematic_optimizer\python'
 ARBEIT = os.getcwd()
+START = time.strftime('%m%d_%H%M%S')   # eindeutiger Name je Start, damit Adams nichts überschreiben muss
 exec(open(os.path.join(ORDNER, 'adams_plugin.py')).read(), globals())
 exec(open(os.path.join(ORDNER, 'kinematik.py')).read(), globals())
 
@@ -90,7 +92,7 @@ def bewerten(d, db):
     for e in db:
         if np.allclose(e['d'], d, atol=RASTER / 10):
             return np.array(e['r'])
-    name = 'kurv_%04d' % (len(db) + 1)
+    name = 'kurv_%s_%04d' % (START, len(db) + 1)
     K = kennlinien(adams_lauf(punkte(d), name))
     r = residuen(K, ZK)
     db.append({'name': name, 'd': d.tolist(), 'r': r.tolist(), 'c': kennzahlen(K, Z).tolist()})
@@ -182,6 +184,6 @@ def bericht(d):
 
 def exportieren(d, datei):
     # Kurven der Lage d noch einmal rechnen und für MATLAB als CSV speichern
-    sig = adams_lauf(punkte(d), 'kurv_export')
+    sig = adams_lauf(punkte(d), 'kurv_export_%s' % time.strftime('%m%d_%H%M%S'))
     np.savetxt(os.path.join(ARBEIT, datei), np.column_stack([sig[k] for k in ['hub', 'sturz', 'spur', 'wz_z']]),
                delimiter=',', header='hub,sturz,spur,wz_z', comments='')

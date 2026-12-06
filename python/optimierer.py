@@ -1,10 +1,12 @@
 import json
 import os
+import time
 import numpy as np
 
 # Skripte aus dem geklonten Repository, Ergebnisse ins Adams-Arbeitsverzeichnis (File > Select Directory)
 ORDNER = r'C:\1_Daten\Scuderia\SPR27_ra_kinematic_optimizer\python'
 ARBEIT = os.getcwd()
+START = time.strftime('%m%d_%H%M%S')   # eindeutiger Name je Start, damit Adams nichts überschreiben muss
 exec(open(os.path.join(ORDNER, 'adams_plugin.py')).read(), globals())
 exec(open(os.path.join(ORDNER, 'kinematik.py')).read(), globals())
 
@@ -93,7 +95,7 @@ def bewerten(d, db):
     for e in db:
         if np.allclose(e['d'], d, atol=RASTER / 10):
             return np.array(e['c'])
-    name = 'opt_%04d' % (len(db) + 1)
+    name = 'opt_%s_%04d' % (START, len(db) + 1)
     c = kennzahlen(kennlinien(adams_lauf(punkte(d), name)), Z)
     db.append({'name': name, 'd': d.tolist(), 'c': c.tolist(), 'f': fehler(c)})
     json.dump(db, open(DB_DATEI, 'w'), indent=1)
