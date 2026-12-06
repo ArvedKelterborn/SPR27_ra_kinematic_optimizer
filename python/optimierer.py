@@ -2,11 +2,13 @@ import json
 import os
 import numpy as np
 
-ORDNER = r'C:\1_Daten\Scuderia\HA_Kinematik_Optimierer'
+# Skripte aus dem geklonten Repository, Ergebnisse ins Adams-Arbeitsverzeichnis (File > Select Directory)
+ORDNER = r'C:\1_Daten\Scuderia\SPR27_ra_kinematic_optimizer\python'
+ARBEIT = os.getcwd()
 exec(open(os.path.join(ORDNER, 'adams_plugin.py')).read(), globals())
 exec(open(os.path.join(ORDNER, 'kinematik.py')).read(), globals())
 
-DB_DATEI = os.path.join(ORDNER, 'opt_db.json')
+DB_DATEI = os.path.join(ARBEIT, 'opt_db.json')
 
 # SPR27-Geometrie, linke Seite, Adams-Koordinaten
 INNEN = {
