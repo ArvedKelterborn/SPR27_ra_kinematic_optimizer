@@ -25,7 +25,7 @@ Each point may move within this plane in longitudinal direction $u$ (close to $x
 \label{tab:hardpoints}
 \begin{tabular}{@{}lrrrrrrrrr@{}}
 \toprule
- & \multicolumn{3}{c}{Current axle} & \multicolumn{3}{c}{SPR27 layout} & \multicolumn{3}{c}{Optimized} \\
+ & \multicolumn{3}{c}{SPR26} & \multicolumn{3}{c}{Proposed SPR27} & \multicolumn{3}{c}{Optimized SPR27} \\
 \cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-10}
 Point & $x$ & $y$ & $z$ & $x$ & $y$ & $z$ & $x$ & $y$ & $z$ \\
 \midrule
@@ -35,10 +35,10 @@ Point & $x$ & $y$ & $z$ & $x$ & $y$ & $z$ & $x$ & $y$ & $z$ \\
 \texttt{uca\_rear}     & 2613.0 & $-$257.0 & 247.0  & 2635.94 & $-$178.78 & 235.12 & 2635.64 & $-$179.41 & 244.50 \\
 \texttt{tierod\_inner} & 2615.0 & $-$247.5 & 174.95 & 2615.00 & $-$174.39 & 167.86 & 2614.80 & $-$174.90 & 175.54 \\
 \midrule
-\texttt{lca\_outer}    & 2545.5 & $-$585.0 & 111.0  & 2545.50 & $-$585.00 & 110.44 & \multicolumn{3}{c}{as SPR27} \\
-\texttt{uca\_outer}    & 2530.0 & $-$540.0 & 290.0  & 2530.05 & $-$540.17 & 288.95 & \multicolumn{3}{c}{as SPR27} \\
-\texttt{tierod\_outer} & 2615.0 & $-$562.5 & 205.5  & 2615.00 & $-$562.50 & 205.50 & \multicolumn{3}{c}{as SPR27} \\
-\texttt{wheel\_center} & 2530.0 & $-$612.5 & 202.5  & 2530.00 & $-$612.50 & 202.50 & \multicolumn{3}{c}{as SPR27} \\
+\texttt{lca\_outer}    & 2545.5 & $-$585.0 & 111.0  & 2545.50 & $-$585.00 & 110.44 & \multicolumn{3}{c}{as proposed} \\
+\texttt{uca\_outer}    & 2530.0 & $-$540.0 & 290.0  & 2530.05 & $-$540.17 & 288.95 & \multicolumn{3}{c}{as proposed} \\
+\texttt{tierod\_outer} & 2615.0 & $-$562.5 & 205.5  & 2615.00 & $-$562.50 & 205.50 & \multicolumn{3}{c}{as proposed} \\
+\texttt{wheel\_center} & 2530.0 & $-$612.5 & 202.5  & 2530.00 & $-$612.50 & 202.50 & \multicolumn{3}{c}{as proposed} \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -61,20 +61,20 @@ Point & $x$ & $y$ & $z$ & $x$ & $y$ & $z$ & $x$ & $y$ & $z$ \\
 \begin{figure*}[t]
 \centering
 \begin{tabular}{@{}cc@{}}
-\includegraphics[width=0.48\textwidth]{plots/rear_curve_camber.pdf} & \includegraphics[width=0.48\textwidth]{plots/rear_curve_toe.pdf} \\
+\includegraphics[width=0.48\textwidth]{plots/rear_comparison_camber.pdf} & \includegraphics[width=0.48\textwidth]{plots/rear_comparison_toe.pdf} \\
 (a) Camber & (b) Toe \\[4pt]
-\includegraphics[width=0.48\textwidth]{plots/rear_curve_roll_center_height.pdf} & \\
+\includegraphics[width=0.48\textwidth]{plots/rear_comparison_roll_center_height.pdf} & \\
 (c) Roll centre height & \\
 \end{tabular}
-\caption{Parallel wheel travel of the current rear axle, the SPR27 layout and the optimized layout}
+\caption{Parallel wheel travel of the SPR26 rear axle, the proposed SPR27 layout and the optimized SPR27 layout}
 \label{fig:rear}
 \end{figure*}
 
 \textbf{Front axle} (Fig.~\ref{fig:front}): camber starts at \mbox{$-$1.0°} with a mean gradient of \mbox{$-$0.025\,°/mm}. Toe is a parabola with its vertex near \mbox{+3\,mm}; both wheels toe in at either end of the travel, which cancels in roll. The roll centre lies at \mbox{56.5\,mm} and falls linearly with \mbox{$-$0.56\,mm/mm}.
 
-\textbf{Current rear axle}: camber gradient \mbox{$-$0.042\,°/mm} (\mbox{45\,\%} roll compensation), toe change below \mbox{0.02°} over the travel, roll centre at \mbox{77.6\,mm}, i.e. \mbox{21\,mm} above the front, falling with \mbox{$-$1.51\,mm/mm}.
+\textbf{SPR26 rear axle} (Fig.~\ref{fig:rear}): camber gradient \mbox{$-$0.042\,°/mm} (\mbox{45\,\%} roll compensation), toe change below \mbox{0.02°} over the travel, roll centre at \mbox{77.6\,mm}, i.e. \mbox{21\,mm} above the front, falling with \mbox{$-$1.51\,mm/mm}.
 
-\textbf{SPR27 layout}: camber gradient \mbox{$-$0.051\,°/mm}, bump steer of \mbox{$-$0.0096\,°/mm} (almost \mbox{0.5°} over the travel, toe-out in bump) and hence an oversteering roll steer of \mbox{0.10\,°/°}. The roll centre rises by \mbox{36\,mm} to \mbox{113.5\,mm}, so the rear axle transfers about \mbox{46\,\%} more load geometrically, which promotes oversteer on turn-in and jacking.
+\textbf{Proposed SPR27 layout}: camber gradient \mbox{$-$0.051\,°/mm}, bump steer of \mbox{$-$0.0096\,°/mm} (almost \mbox{0.5°} over the travel, toe-out in bump) and hence an oversteering roll steer of \mbox{0.10\,°/°}. The roll centre rises by \mbox{36\,mm} to \mbox{113.5\,mm}, so the rear axle transfers about \mbox{46\,\%} more load geometrically, which promotes oversteer on turn-in and jacking.
 
 \subsection{Improvement potential}
 \label{sec:potential}
