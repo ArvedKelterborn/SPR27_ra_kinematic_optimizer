@@ -1,0 +1,58 @@
+\section{Zielkurven und Kostenfunktion}
+\label{sec:zielkurven}
+
+\subsection{Auswahl der Kurven}
+
+Bewertet werden Sturz $\gamma(s)$, Spur $\delta(s)$ und Wankzentrumshöhe $h_{\mathrm{WZ}}(s)$ über dem Radhub $s$. Die übrigen Kennlinien sind durch diese drei festgelegt oder vom Umbau kaum betroffen. Die halbe Spurweite $b$ ändert sich beim Einfedern mit
+
+\begin{equation}
+\frac{\mathrm{d}\Delta b}{\mathrm{d}s} \approx \frac{h_{\mathrm{WZ}}}{b} ,
+\label{eq:spurweite}
+\end{equation}
+
+denn der Aufstandspunkt bewegt sich senkrecht zur Linie durch Momentanpol und Wankzentrum. Für SPR27 ergibt das 0,185, Adams berechnet 0,179. Beim Wanken um $\varphi$ federt das äußere Rad um $s = b\,\varphi$ ein. Mit $\mathrm{d}s/\mathrm{d}\varphi = \mbox{10,69\,mm/°}$ folgen Sturz zur Fahrbahn und Lenkwinkel der Achse direkt aus $\gamma(s)$ und $\delta(s)$:
+
+\begin{equation}
+\frac{\mathrm{d}\gamma_{\mathrm{Fb}}}{\mathrm{d}\varphi} = 1 + \frac{\mathrm{d}\gamma}{\mathrm{d}s}\frac{\mathrm{d}s}{\mathrm{d}\varphi} , \qquad \frac{\mathrm{d}\delta_{\mathrm{A}}}{\mathrm{d}\varphi} = -\frac{\mathrm{d}\delta}{\mathrm{d}s}\frac{\mathrm{d}s}{\mathrm{d}\varphi} .
+\label{eq:wanken}
+\end{equation}
+
+Übersetzung zum Dämpfer, Anti-Squat und Anti-Lift werden nur überwacht. Die geometrischen Anti-Werte ändern die Lastverlagerung nicht, sondern nur das Fahrgefühl \cite{designjudges}.
+
+\subsection{Kostenfunktion}
+
+Für jede Kurve $j$ wird die Abweichung zur Zielkurve $y_j^{\mathrm{Z}}$ an allen Hubpunkten mit $|s_i| \le \mbox{25\,mm}$ gebildet. Das entspricht dem geforderten Mindestfederweg \cite{levy2019}. Die Abweichung wird normiert und gemittelt:
+
+\begin{equation}
+f = \sum_{j} \frac{1}{n_j} \sum_{i=1}^{n_j} \left( \frac{y_j(s_i) - y_j^{\mathrm{Z}}(s_i)}{\sigma_j} \right)^2 .
+\label{eq:kosten}
+\end{equation}
+
+Durch die Mittelung zählt jede Kurve gleich viel. Ein Beitrag von 1 bedeutet eine mittlere Abweichung von genau $\sigma_j$. Damit die Kurven vergleichbar sind, ist $\sigma_j$ jeweils die Abweichung, die die maßgebliche Größe um etwa \mbox{1\,\%} verändert: die Seitenkraft des Reifens bei Spur und Sturz, die Aufteilung der Lastverlagerung beim Wankzentrum. Sturz und Spur werden auf ihren Wert in Konstruktionslage bezogen, denn die statischen Werte werden am Fahrzeug eingestellt.
+
+\subsection{Spur}
+
+Ziel ist kein Bump Steer, $\delta^{\mathrm{Z}}(s) = \delta(0)$. Spuränderung beim Einfedern lässt das Fahrzeug bei Bremsen, Beschleunigen, Wanken und Bodenwellen unruhig lenken und erhöht Reifentemperatur und Verschleiß \cite{patent_bumpsteer}. Nach \eqref{eq:wanken} verschwindet damit auch der Roll Steer. Die Variante mit leichter Vorspur beim Einfedern, die Wankuntersteuern erzeugt \cite{wiki_bumpsteer}, wird nicht gewählt, weil sich die Balance über Federn und Stabilisatoren einstellen lässt. Eine Spurabweichung wirkt als zusätzlicher Schräglaufwinkel. Bei typisch \mbox{3--5°} Schräglauf entspricht \mbox{1\,\%} Seitenkraft etwa \mbox{0,03--0,05°}, gewählt wird $\sigma_\delta = \mbox{0,05°}$.
+
+\subsection{Sturz}
+
+Ziel ist eine Gerade, $\gamma^{\mathrm{Z}}(s) = \gamma(0) - \mbox{0,047\,°/mm}\cdot s$. Der Gradient legt nach \eqref{eq:wanken} fest, welchen Anteil des Wankens die Achse am äußeren Rad ausgleicht. Für Formula Student werden \mbox{60--80\,\%} empfohlen \cite{randall}. Die Hinterachse des WUFR-19 liegt bei etwa \mbox{30\,\%} \cite{levy2019}. Gewählt wird die Mitte, \mbox{50\,\%}, denn mehr Ausgleich kostet Sturz beim gemeinsamen Einfedern unter Bremsen und Abtrieb, und FS-Fahrzeuge wanken mit rund \mbox{1\,°/g} ohnehin wenig \cite{peixoto2026}. Die verbaute Achse liegt bei \mbox{45\,\%}, die Vorderachse bei etwa \mbox{27\,\%}. Vorn reicht weniger, weil die Räder beim Lenken über Nachlauf und Spreizung zusätzlich Sturz aufbauen. Sobald Reifendaten und Wankgradient vorliegen, lässt sich der Gradient aus dem Sollsturz des äußeren Rades berechnen \cite{mit2018}. Der Sturz wirkt über die Sturzsteifigkeit. Unter der Annahme $K_{y\gamma}/K_{y\alpha} \approx 0{,}05$--$0{,}1$ entspricht \mbox{1\,\%} Seitenkraft \mbox{0,3--0,6°}, gewählt wird $\sigma_\gamma = \mbox{0,3°}$. Das Verhältnis lässt sich aus dem MF6.1-Datensatz prüfen.
+
+\subsection{Wankzentrumshöhe}
+
+Ziel ist $h_{\mathrm{WZ}}^{\mathrm{Z}}(s) = \mbox{77,6\,mm} - 0{,}56\,s$. Die Höhe entspricht der verbauten Hinterachse. Die Wankachse fällt damit wie bisher um \mbox{21\,mm} zur Vorderachse ab, und die Aufteilung der Lastverlagerung zwischen den Achsen bleibt erhalten. Eine nach vorn ansteigende Wankachse hat in \cite{levy2019} die Fahrbarkeit verschlechtert. Die Steigung ist die der Vorderachse. Beim gemeinsamen Einfedern wandern beide Wankzentren dann gleich weit, und die Balance hängt nicht mehr von der Fahrhöhe ab. Das folgt auch dem Ziel, die Wanderung des Wankzentrums klein zu halten \cite{mit2018}. Die Gesamtlastverlagerung hängt nur von der Schwerpunkthöhe $h_{\mathrm{SP}} = \mbox{280\,mm}$ ab, das Wankzentrum teilt sie auf den geometrischen und den elastischen Pfad auf. \mbox{1\,\%} Verschiebung entspricht damit $0{,}01\,h_{\mathrm{SP}}$, gewählt wird $\sigma_h = \mbox{3\,mm}$.
+
+\begin{table}[t]
+\centering
+\caption{Zielkurven und Normierung}
+\label{tab:zielkurven}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Kurve & Zielkurve & $\sigma$ \\
+\midrule
+Spur & $\delta(0)$ & \mbox{0,05°} \\
+Sturz & $\gamma(0) - 0{,}047\,s$ & \mbox{0,3°} \\
+Wankzentrum & $77{,}6 - 0{,}56\,s$ & \mbox{3\,mm} \\
+\bottomrule
+\end{tabular}
+\end{table}
