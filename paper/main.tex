@@ -1,0 +1,56 @@
+\documentclass[conference,a4paper]{IEEEtran}
+
+% Language
+\usepackage[english]{babel}
+\usepackage{csquotes}
+
+% Fonts (LuaLaTeX), Times look as in the IEEE format
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Termes}
+\usepackage{unicode-math}
+\setmathfont{TeX Gyre Termes Math}
+
+% Graphics and tables
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{float}
+
+% Bibliography
+\usepackage[
+  backend=biber,
+  style=ieee,
+  sorting=none,
+  bibencoding=utf8
+]{biblatex}
+\addbibresource{library.bib}
+
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle  = {Kinematic Redesign of the Inner Rear Suspension Pickup Points for the SPR27 Monocoque},
+  pdfauthor = {Arved Leander Kelterborn}
+}
+
+\begin{document}
+
+\title{Kinematic Redesign of the Inner Rear Suspension Pickup Points for the SPR27 Monocoque}
+
+\author{\IEEEauthorblockN{Arved Leander Kelterborn}
+\IEEEauthorblockA{Suspension, \today}}
+
+\maketitle
+
+\begin{abstract}
+The narrower SPR27 monocoque forces the inner pickup points of the rear wishbones and tie rod to move inboard by \mbox{70--80\,mm}. A first layout with the points on the new side wall degrades bump steer, roll centre height and camber gain compared to the current axle. The points are therefore moved within the side-wall plane by a damped Gauss--Newton optimizer that drives Adams Car from Python, adopted from the author's tyre-parameter optimizer. Five target curves over wheel travel define the cost: toe, camber, roll centre height, anti-squat and anti-lift. The optimized layout restores the roll centre height, bump steer and anti values of the current axle, slightly reduces roll centre migration and costs about \mbox{10\,\%} of camber gain and \mbox{3\,\%} of motion ratio. Matching the roll centre migration of the front axle is not possible within the wall plane.
+\end{abstract}
+
+\input{sections/1_introduction}
+\input{sections/2_model_and_method}
+\input{sections/3_target_curves}
+\input{sections/4_results}
+\input{sections/5_conclusion}
+
+\printbibliography
+
+\end{document}

@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+opt_db*.json
+*.res
+*.adm
+*.acf
+*.msg
+*.out
+*.gra
+*.req
+*.log
+paper/*.aux
+paper/*.bbl
+paper/*.bcf
+paper/*.blg
+paper/*.run.xml
+paper/*.pdf

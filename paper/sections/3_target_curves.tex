@@ -1,0 +1,58 @@
+\section{Target Curves and Cost Function}
+\label{sec:targets}
+
+\subsection{Selection of curves}
+
+Five curves over wheel travel $s$ are evaluated: toe $\delta(s)$, camber $\gamma(s)$, roll centre height $h_{\mathrm{RC}}(s)$, anti-squat and anti-lift. The remaining characteristics follow from these or are hardly affected. The half-track change follows from the roll centre height, because the contact patch moves perpendicular to the line through instant centre and roll centre:
+
+\begin{equation}
+\frac{\mathrm{d}\Delta b}{\mathrm{d}s} \approx \frac{h_{\mathrm{RC}}}{b} .
+\label{eq:track}
+\end{equation}
+
+For SPR27 this gives 0.185, Adams computes 0.179. In roll by $\varphi$ the outer wheel bumps by $s = b\,\varphi$, so with $\mathrm{d}s/\mathrm{d}\varphi = \mbox{10.69\,mm/°}$ camber to ground and axle steer follow directly from $\gamma(s)$ and $\delta(s)$:
+
+\begin{equation}
+\frac{\mathrm{d}\gamma_{\mathrm{g}}}{\mathrm{d}\varphi} = 1 + \frac{\mathrm{d}\gamma}{\mathrm{d}s}\frac{\mathrm{d}s}{\mathrm{d}\varphi} , \qquad \frac{\mathrm{d}\delta_{\mathrm{A}}}{\mathrm{d}\varphi} = -\frac{\mathrm{d}\delta}{\mathrm{d}s}\frac{\mathrm{d}s}{\mathrm{d}\varphi} .
+\label{eq:roll}
+\end{equation}
+
+Motion ratio and caster change are monitored only.
+
+\subsection{Cost function}
+
+For every curve $j$ the deviation from its target $y_j^{\mathrm{T}}$ is taken at all points with $|s_i| \le \mbox{25\,mm}$, the minimum wheel travel required by the rules \cite{levy2019}, normalized and averaged:
+
+\begin{equation}
+f = \sum_{j} \frac{1}{n_j} \sum_{i=1}^{n_j} \left( \frac{y_j(s_i) - y_j^{\mathrm{T}}(s_i)}{\sigma_j} \right)^2 .
+\label{eq:cost}
+\end{equation}
+
+Averaging gives every curve the same weight; a contribution of 1 means an RMS deviation of exactly $\sigma_j$. To make the curves comparable, $\sigma_j$ is the deviation that changes the governing quantity by about \mbox{1\,\%}: the tyre side force for toe and camber, the split of load transfer between links and springs for roll centre and anti values. Toe and camber are taken relative to their static values, which are set by alignment.
+
+\subsection{Targets}
+
+\textbf{Toe:} no bump steer, $\delta^{\mathrm{T}}(s) = \delta(0)$. Bump steer makes the car steer under braking, acceleration, roll and bumps and adds tyre heating and wear \cite{patent_bumpsteer}; \cite{levy2019} also aims at zero rear bump steer. By \eqref{eq:roll} roll steer then vanishes as well. Toe-in in bump for roll understeer \cite{wiki_bumpsteer} is not chosen, since balance is tuned by springs and anti-roll bars. A toe error acts as slip angle; at typical slip angles of \mbox{3--5°}, \mbox{1\,\%} side force corresponds to \mbox{0.03--0.05°}, so $\sigma_\delta = \mbox{0.05°}$.
+
+\textbf{Camber:} $\gamma^{\mathrm{T}}(s) = \gamma(0) - \mbox{0.047\,°/mm}\cdot s$, i.e.\ \mbox{50\,\%} roll compensation by \eqref{eq:roll}. Recommendations for Formula Student range from \mbox{60--80\,\%} \cite{randall} to about \mbox{30\,\%} on the WUFR-19 rear axle \cite{levy2019}. The middle is chosen, because more compensation costs camber in common bump under braking and downforce, while Formula Student cars roll little, at about \mbox{1\,°/g} \cite{peixoto2026}. With tyre data the gradient can instead be derived from the target camber of the outer wheel \cite{mit2018}. Camber acts through camber stiffness; assuming $K_{y\gamma}/K_{y\alpha} \approx 0.05$--$0.1$, \mbox{1\,\%} side force corresponds to \mbox{0.3--0.6°}, so $\sigma_\gamma = \mbox{0.3°}$.
+
+\textbf{Roll centre:} $h_{\mathrm{RC}}^{\mathrm{T}}(s) = \mbox{77.6\,mm} - 0.56\,s$. The height is that of the current axle, so the roll axis keeps falling by \mbox{21\,mm} towards the front and the front/rear split of load transfer is preserved; a roll axis rising towards the front degraded drivability in \cite{levy2019}. The slope is that of the front axle, so both roll centres move equally in common bump and the balance becomes independent of ride height, in line with keeping roll centre migration small \cite{mit2018}. With $h_{\mathrm{CG}} = \mbox{280\,mm}$, \mbox{1\,\%} of load transfer corresponds to \mbox{2.8\,mm}, so $\sigma_h = \mbox{3\,mm}$.
+
+\textbf{Anti-squat and anti-lift:} the curves of the current axle, $\mbox{$-$7.31\,\%} + 0.0166\,s$ and $\mbox{11.76\,\%} - 0.0061\,s$. Geometric anti values do not change load transfer, only how it is reacted and how the car feels \cite{designjudges}. Changing them would be a tuning decision independent of the monocoque change, so the side view of the current axle is kept. Without these targets, a first optimization tilted the upper wishbone axis by \mbox{12°} in side view to flatten the roll centre migration, which raised anti-lift to \mbox{54\,\%}. One percentage point shifts \mbox{1\,\%} of longitudinal load transfer between links and springs, so $\sigma = \mbox{1\,\%}$.
+
+\begin{table}[t]
+\centering
+\caption{Target curves and normalization}
+\label{tab:targets}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Curve & Target & $\sigma$ \\
+\midrule
+Toe & $\delta(0)$ & \mbox{0.05°} \\
+Camber & $\gamma(0) - 0.047\,s$ & \mbox{0.3°} \\
+Roll centre & $77.6 - 0.56\,s$ & \mbox{3\,mm} \\
+Anti-squat & $-7.31 + 0.0166\,s$ & \mbox{1\,\%} \\
+Anti-lift & $11.76 - 0.0061\,s$ & \mbox{1\,\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
