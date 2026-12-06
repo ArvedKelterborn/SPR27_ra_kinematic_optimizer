@@ -111,10 +111,13 @@ def zielkurven():
     # Zielkurve je Raderhebungskurve, Begründung im Kapitel Zielkurven der Dokumentation
     # Kennlinie, Zielfunktion über dem Radhub s in mm, Normierung sigma, relativ zur Konstruktionslage
     # sigma ist die Abweichung, die in jeder Kurve gleich viel wiegt (etwa 1 % Wirkung)
+    # Anti-Werte halten die Seitenansicht der alten Achse, 1 Prozentpunkt = 1 % der Längslastverlagerung
     return [
         ('spur',        lambda s: 0.0 * s,     0.05, True),     # kein Bump Steer, Grad
         ('sturz',       lambda s: -0.047 * s,  0.3,  True),     # 50 % Wankkompensation, Grad
         ('wankzentrum', lambda s: 77.6 - 0.56 * s, 3.0, False),  # Höhe alte HA, Steigung VA, mm
+        ('anti_squat',  lambda s: -7.31 + 0.0166 * s, 1.0, False),  # wie alte HA, Prozent
+        ('anti_lift',   lambda s: 11.76 - 0.0061 * s, 1.0, False),  # wie alte HA, Prozent
     ]
 
 
