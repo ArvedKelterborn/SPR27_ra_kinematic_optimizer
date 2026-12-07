@@ -3,44 +3,44 @@
 
 \subsection{Selection of curves}
 
-Five curves over wheel travel $s$ are evaluated: toe $\delta(s)$, camber $\gamma(s)$, roll centre height $h_{\mathrm{RC}}(s)$, anti-squat and anti-lift. The remaining characteristics follow from these or are hardly affected by changing the inner hardpoints. Half-track change follows from the roll centre height and is not targeted separately. Roll camber and roll steer follow from camber and toe, because in roll the outer wheel bumps by \mbox{10.69\,mm} per degree.
+Five curves over wheel travel $s$ are evaluated: toe $\delta(s)$, camber $\gamma(s)$, roll centre height $h_{\mathrm{RC}}(s)$, anti-squat and anti-lift. The remaining characteristics follow from these or are hardly affected by changing the inner hardpoints. Half-track change follows from the roll centre height and is not targeted separately. Roll camber and roll steer follow from camber and toe, because in roll one wheel bumps and the other rebounds.
 
 Motion ratio and caster change are monitored only.
 
 \subsection{Cost function}
 
-Each curve is compared with its target over the whole simulated travel of \mbox{$\pm$30\,mm}. The deviation is divided by an allowed deviation $\sigma_j$, squared and averaged over the travel; the cost is the sum over the five curves:
+Each curve is compared with its target over the whole simulated travel of \mbox{$\pm$30\,mm}. To make toe, camber, roll centre and anti values comparable, every deviation is expressed in percent of its effect: toe and camber in percent of the side force at a typical slip angle, roll centre and anti values in percent of the load transfer. The cost is the sum of the mean squared percentage deviations $e_j(s)$ of the five curves:
 
 \begin{equation}
-f = \sum_{j=1}^{5} \operatorname{mean}_s \left( \frac{y_j(s) - y_j^{\mathrm{T}}(s)}{\sigma_j} \right)^{2} .
+f = \sum_{j=1}^{5} \operatorname{mean}_s \, e_j(s)^{2} .
 \label{eq:cost}
 \end{equation}
 
-A curve that deviates by $\sigma_j$ everywhere adds 1 to the cost, so all curves weigh the same. $\sigma_j$ is chosen as the deviation that changes the effect of the curve by about \mbox{1\,\%}. Toe and camber are taken relative to their static values, which are set by alignment. In the following, the cost is given in percent of the proposed SPR27 layout.
+Toe and camber are taken relative to their static values, which are set by alignment. Table~\ref{tab:targets} lists which deviation corresponds to \mbox{1\,\%}. In the following, the cost itself is given relative to the proposed SPR27 layout (\mbox{100\,\%}).
 
 \subsection{Targets}
 
-\textbf{Toe:} no bump steer, $\delta^{\mathrm{T}}(s) = \delta(0)$. Bump steer makes the car steer over bumps, under braking and acceleration and in roll \cite{milliken1995,reimpell2001}; without bump steer there is no roll steer either. Zero bump steer is also the ideal in \cite{levy2019}. A toe error acts directly as a slip angle; \mbox{0.05°} is about \mbox{1\,\%} of a typical slip angle in a corner, so $\sigma_\delta = \mbox{0.05°}$.
+\textbf{Toe:} no bump steer, $\delta^{\mathrm{T}}(s) = \delta(0)$. Bump steer makes the car steer over bumps, under braking and acceleration and in roll \cite{milliken1995,reimpell2001}; without bump steer there is no roll steer either. Zero bump steer is also the ideal in \cite{levy2019}. A toe deviation acts directly as a slip angle; with a typical slip angle of \mbox{5°} in a corner, \mbox{0.05°} are \mbox{1\,\%}.
 
-\textbf{Camber:} $\gamma^{\mathrm{T}}(s) = \gamma(0) - \mbox{0.047\,°/mm}\cdot s$. In \mbox{1°} of roll the outer wheel bumps by \mbox{10.69\,mm} and gains \mbox{0.5°} of negative camber, which compensates half of the body roll. More camber gain keeps the outer wheel more upright in roll but costs camber in common bump under braking and downforce \cite{milliken1995,reimpell2001}. Half compensation is a compromise, since Formula Student cars roll little, e.g.\ \mbox{0.94\,°/g} in \cite{peixoto2026}. Camber produces much less side force per degree than slip angle \cite{pacejka2012}, so a larger $\sigma_\gamma = \mbox{0.3°}$ is allowed.
+\textbf{Camber:} $\gamma^{\mathrm{T}}(s) = \gamma(0) - \mbox{0.047\,°/mm}\cdot s$. In \mbox{1°} of roll the outer wheel bumps by \mbox{10.69\,mm} and gains \mbox{0.5°} of negative camber, which compensates half of the body roll. More camber gain keeps the outer wheel more upright in roll but costs camber in common bump under braking and downforce \cite{milliken1995,reimpell2001}. Half compensation is a compromise, since Formula Student cars roll little, e.g.\ \mbox{0.94\,°/g} in \cite{peixoto2026}. Camber produces much less side force per degree than slip angle \cite{pacejka2012}; \mbox{0.3°} of camber are taken to act like \mbox{0.05°} of slip angle, so \mbox{0.3°} are \mbox{1\,\%}.
 
-\textbf{Roll centre:} $h_{\mathrm{RC}}^{\mathrm{T}}(s) = \mbox{77.6\,mm} - 0.56\,s$. The roll centre heights decide how much lateral load transfer goes through the links instead of the springs, front and rear \cite{milliken1995}. The height of the current axle is kept, so the roll axis still falls by \mbox{21\,mm} towards the front and the balance is preserved; a roll axis rising towards the front degraded drivability in \cite{levy2019}. The slope of the front axle is taken, so both roll centres move equally in common bump and the balance no longer depends on ride height, in line with keeping roll centre migration small \cite{mit2018}. With a centre of gravity height of \mbox{280\,mm}, \mbox{3\,mm} correspond to about \mbox{1\,\%} of the load transfer, so $\sigma_h = \mbox{3\,mm}$.
+\textbf{Roll centre:} $h_{\mathrm{RC}}^{\mathrm{T}}(s) = \mbox{77.6\,mm} - 0.56\,s$. The roll centre heights decide how much lateral load transfer goes through the links instead of the springs, front and rear \cite{milliken1995}. The height of the current axle is kept, so the roll axis still falls by \mbox{21\,mm} towards the front and the balance is preserved; a roll axis rising towards the front degraded drivability in \cite{levy2019}. The slope of the front axle is taken, so both roll centres move equally in common bump and the balance no longer depends on ride height, in line with keeping roll centre migration small \cite{mit2018}. With a centre of gravity height of \mbox{280\,mm}, \mbox{3\,mm} shift about \mbox{1\,\%} of the lateral load transfer between links and springs.
 
-\textbf{Anti-squat and anti-lift:} the curves of the current axle, $\mbox{$-$7.31\,\%} + 0.0166\,s$ and $\mbox{11.76\,\%} - 0.0061\,s$. Anti values do not change the longitudinal load transfer, only how much of it goes through the links instead of the springs \cite{milliken1995}. Changing them is a tuning decision independent of the monocoque, so the side view of the current axle is kept. Without these targets, a first optimization tilted the upper wishbone axis by \mbox{12°} in side view and raised anti-lift to \mbox{54\,\%}. One percentage point is \mbox{1\,\%} of the load transfer, so $\sigma = \mbox{1\,\%}$.
+\textbf{Anti-squat and anti-lift:} the curves of the current axle, $\mbox{$-$7.31\,\%} + 0.0166\,s$ and $\mbox{11.76\,\%} - 0.0061\,s$. Anti values do not change the longitudinal load transfer, only how much of it goes through the links instead of the springs \cite{milliken1995}. Changing them is a tuning decision independent of the monocoque, so the side view of the current axle is kept. Without these targets, a first optimization tilted the upper wishbone axis by \mbox{12°} in side view and raised anti-lift to \mbox{54\,\%}. They are already given in percent of the load transfer, so one percentage point is \mbox{1\,\%}.
 
 \begin{table}[t]
 \centering
-\caption{Target curves and allowed deviation}
+\caption{Target curves and deviation corresponding to 1\,\%}
 \label{tab:targets}
 \begin{tabular}{@{}lll@{}}
 \toprule
-Curve & Target & $\sigma$ \\
+Curve & Target & 1\,\% \\
 \midrule
 Toe & $\delta(0)$ & \mbox{0.05°} \\
 Camber & $\gamma(0) - 0.047\,s$ & \mbox{0.3°} \\
 Roll centre & $77.6 - 0.56\,s$ & \mbox{3\,mm} \\
-Anti-squat & $-7.31 + 0.0166\,s$ & \mbox{1\,\%} \\
-Anti-lift & $11.76 - 0.0061\,s$ & \mbox{1\,\%} \\
+Anti-squat & $-7.31 + 0.0166\,s$ & \mbox{1\,\%-pt.} \\
+Anti-lift & $11.76 - 0.0061\,s$ & \mbox{1\,\%-pt.} \\
 \bottomrule
 \end{tabular}
 \end{table}
