@@ -3,14 +3,7 @@
 
 \subsection{Selection of curves}
 
-Five curves over wheel travel $s$ are evaluated: toe $\delta(s)$, camber $\gamma(s)$, roll centre height $h_{\mathrm{RC}}(s)$, anti-squat and anti-lift. The remaining characteristics follow from these or are hardly affected. The half-track change follows from the roll centre height, because the contact patch moves perpendicular to the line through instant centre and roll centre:
-
-\begin{equation}
-\frac{\mathrm{d}\Delta b}{\mathrm{d}s} \approx \frac{h_{\mathrm{RC}}}{b} .
-\label{eq:track}
-\end{equation}
-
-For SPR27 this gives 0.185, Adams computes 0.179. In roll by $\varphi$ the outer wheel bumps by $s = b\,\varphi$, so with $\mathrm{d}s/\mathrm{d}\varphi = \mbox{10.69\,mm/°}$ camber to ground and axle steer follow directly from $\gamma(s)$ and $\delta(s)$:
+Five curves over wheel travel $s$ are evaluated: toe $\delta(s)$, camber $\gamma(s)$, roll centre height $h_{\mathrm{RC}}(s)$, anti-squat and anti-lift. Half-track change follows from the roll centre height and is not targeted separately. Roll camber and roll steer follow from camber and toe, because in roll by $\varphi$ the outer wheel bumps by $s = b\,\varphi$, i.e.\ $\mathrm{d}s/\mathrm{d}\varphi = \mbox{10.69\,mm/°}$:
 
 \begin{equation}
 \frac{\mathrm{d}\gamma_{\mathrm{g}}}{\mathrm{d}\varphi} = 1 + \frac{\mathrm{d}\gamma}{\mathrm{d}s}\frac{\mathrm{d}s}{\mathrm{d}\varphi} , \qquad \frac{\mathrm{d}\delta_{\mathrm{A}}}{\mathrm{d}\varphi} = -\frac{\mathrm{d}\delta}{\mathrm{d}s}\frac{\mathrm{d}s}{\mathrm{d}\varphi} .
