@@ -84,14 +84,14 @@ Compared to SPR27, bump steer, roll centre height and camber gain have to be rec
 \subsection{Optimizer}
 \label{sec:optimizer}
 
-The optimizer is a Python script running inside Adams Car. It sets the hardpoints through the Adams command language, starts the analysis and reads the results directly from the model. It follows the damped Gauss--Newton scheme developed for MF6.1 tyre parameters in \cite{kelterborn2026}:
+The optimizer is a Python script running inside Adams Car. The script sets the hardpoints through the Adams command language, starts the analysis and reads the results directly from the model. It follows the damped Gauss--Newton scheme developed to fit tyre parameters in \cite{kelterborn2026}:
 
 \begin{itemize}
-\item Deviations of all curves are normalized and stacked into one residual vector $r$, as the normalized yaw-rate and lateral-acceleration residuals in \cite{kelterborn2026}.
-\item The Jacobian $\mathrm{J}$ is built from one perturbation run per degree of freedom (\mbox{2\,mm}, eleven runs including the base run).
-\item The step $\Delta d = -(\mathrm{J}^\top \mathrm{J} + \lambda \mathrm{I})^{-1} \mathrm{J}^\top r$ is limited to \mbox{5\,mm}, projected onto the bounds and rounded to \mbox{0.1\,mm}.
+\item Deviations of all curves are normalized and stacked into one residual vector $r$, like the normalized yaw-rate and lateral-acceleration residuals in \cite{kelterborn2026}.
+\item The Jacobian $\mathrm{J}$ is built from one perturbation run per degree of freedom (\mbox{2\,mm} perturbation, eleven runs including the base run).
+\item The calculated optimization step $\Delta d = -(\mathrm{J}^\top \mathrm{J} + \lambda \mathrm{I})^{-1} \mathrm{J}^\top r$ is limited to \mbox{5\,mm}, projected onto the bounds and rounded to \mbox{0.1\,mm}.
 \item After each step, $\mathrm{J}$ is corrected with the measured change of $r$ (Broyden update), which costs no extra run.
-\item If a step lowers the cost by less than \mbox{1\,\%}, $\mathrm{J}$ is rebuilt at the best point; if the next step still gains less than \mbox{1\,\%}, the optimizer stops.
+\item If a step lowers the cost by less than \mbox{1\,\%}, the Jacobian is recomputed at the best point. If the next step still gains less than \mbox{1\,\%}, the optimizer stops.
 \end{itemize}
 
 Three things differ from \cite{kelterborn2026}. The quasi-static Adams simulation is deterministic, so neither averaged base runs nor large perturbations against noise are needed. $\mathrm{J}$ is not kept fixed but corrected after each step, so most steps cost only one run. All ten degrees of freedom stay active, so there is no parameter selection. One run takes about two seconds instead of two minutes, and a complete optimization finishes within minutes.
