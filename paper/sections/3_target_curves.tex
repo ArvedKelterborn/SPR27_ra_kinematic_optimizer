@@ -3,12 +3,7 @@
 
 \subsection{Selection of curves}
 
-Five curves over wheel travel $s$ are evaluated: toe $\delta(s)$, camber $\gamma(s)$, roll centre height $h_{\mathrm{RC}}(s)$, anti-squat and anti-lift. The remaining characteristics follow from these or are hardly affected by changing the inner hardpoints. Half-track change follows from the roll centre height and is not targeted separately. Roll camber and roll steer follow from camber and toe, because in roll by $\varphi$ the outer wheel bumps by $s = b\,\varphi$, i.e.\ $\mathrm{d}s/\mathrm{d}\varphi = \mbox{10.69\,mm/°}$:
-
-\begin{equation}
-\frac{\mathrm{d}\gamma_{\mathrm{g}}}{\mathrm{d}\varphi} = 1 + \frac{\mathrm{d}\gamma}{\mathrm{d}s}\frac{\mathrm{d}s}{\mathrm{d}\varphi} , \qquad \frac{\mathrm{d}\delta_{\mathrm{A}}}{\mathrm{d}\varphi} = -\frac{\mathrm{d}\delta}{\mathrm{d}s}\frac{\mathrm{d}s}{\mathrm{d}\varphi} .
-\label{eq:roll}
-\end{equation}
+Five curves over wheel travel $s$ are evaluated: toe $\delta(s)$, camber $\gamma(s)$, roll centre height $h_{\mathrm{RC}}(s)$, anti-squat and anti-lift. The remaining characteristics follow from these or are hardly affected by changing the inner hardpoints. Half-track change follows from the roll centre height and is not targeted separately. Roll camber and roll steer follow from camber and toe, because in roll the outer wheel bumps by \mbox{10.69\,mm} per degree.
 
 Motion ratio and caster change are monitored only.
 
@@ -25,9 +20,9 @@ A curve that deviates by $\sigma_j$ everywhere adds 1 to the cost, so all curves
 
 \subsection{Targets}
 
-\textbf{Toe:} no bump steer, $\delta^{\mathrm{T}}(s) = \delta(0)$. Bump steer makes the car steer over bumps, under braking and acceleration and in roll \cite{milliken1995,reimpell2001}; by \eqref{eq:roll} roll steer then vanishes as well. Zero bump steer is also the ideal in \cite{levy2019}. A toe error acts directly as a slip angle; \mbox{0.05°} is about \mbox{1\,\%} of a typical slip angle in a corner, so $\sigma_\delta = \mbox{0.05°}$.
+\textbf{Toe:} no bump steer, $\delta^{\mathrm{T}}(s) = \delta(0)$. Bump steer makes the car steer over bumps, under braking and acceleration and in roll \cite{milliken1995,reimpell2001}; without bump steer there is no roll steer either. Zero bump steer is also the ideal in \cite{levy2019}. A toe error acts directly as a slip angle; \mbox{0.05°} is about \mbox{1\,\%} of a typical slip angle in a corner, so $\sigma_\delta = \mbox{0.05°}$.
 
-\textbf{Camber:} $\gamma^{\mathrm{T}}(s) = \gamma(0) - \mbox{0.047\,°/mm}\cdot s$, which compensates half of the body roll by \eqref{eq:roll}. More camber gain keeps the outer wheel more upright in roll but costs camber in common bump under braking and downforce \cite{milliken1995,reimpell2001}. Half compensation is a compromise, since Formula Student cars roll little, e.g.\ \mbox{0.94\,°/g} in \cite{peixoto2026}. Camber produces much less side force per degree than slip angle \cite{pacejka2012}, so a larger $\sigma_\gamma = \mbox{0.3°}$ is allowed.
+\textbf{Camber:} $\gamma^{\mathrm{T}}(s) = \gamma(0) - \mbox{0.047\,°/mm}\cdot s$. In \mbox{1°} of roll the outer wheel bumps by \mbox{10.69\,mm} and gains \mbox{0.5°} of negative camber, which compensates half of the body roll. More camber gain keeps the outer wheel more upright in roll but costs camber in common bump under braking and downforce \cite{milliken1995,reimpell2001}. Half compensation is a compromise, since Formula Student cars roll little, e.g.\ \mbox{0.94\,°/g} in \cite{peixoto2026}. Camber produces much less side force per degree than slip angle \cite{pacejka2012}, so a larger $\sigma_\gamma = \mbox{0.3°}$ is allowed.
 
 \textbf{Roll centre:} $h_{\mathrm{RC}}^{\mathrm{T}}(s) = \mbox{77.6\,mm} - 0.56\,s$. The roll centre heights decide how much lateral load transfer goes through the links instead of the springs, front and rear \cite{milliken1995}. The height of the current axle is kept, so the roll axis still falls by \mbox{21\,mm} towards the front and the balance is preserved; a roll axis rising towards the front degraded drivability in \cite{levy2019}. The slope of the front axle is taken, so both roll centres move equally in common bump and the balance no longer depends on ride height, in line with keeping roll centre migration small \cite{mit2018}. With a centre of gravity height of \mbox{280\,mm}, \mbox{3\,mm} correspond to about \mbox{1\,\%} of the load transfer, so $\sigma_h = \mbox{3\,mm}$.
 
